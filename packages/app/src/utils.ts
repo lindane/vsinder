@@ -107,8 +107,10 @@ export function messageToGiftedMessage(
 }
 
 export function compareMatches(a: Match, b: Match) {
-  const v1 = a.message?.createdAt || a.createdAt;
-  const v2 = b.message?.createdAt || b.createdAt;
+  const toTime = (v: string | number) =>
+    typeof v === "number" ? v : new Date(v).getTime();
+  const v1 = toTime(a.message?.createdAt ?? a.createdAt);
+  const v2 = toTime(b.message?.createdAt ?? b.createdAt);
   if (v1 > v2) {
     return -1;
   }
