@@ -32,11 +32,11 @@ export class FlairProvider {
   static javascriptMapString = "";
   static getJavascriptMapString() {
     if (!this.javascriptMapString) {
-      return `
+      this.javascriptMapString = `
       const flairMap = {
-        ${Object.entries(flairMap).map(
-          ([k, v]) => `"${k}": "https://flair.benawad.com/${v}"`
-        )}
+        ${Object.entries(flairMap)
+          .map(([k, v]) => `"${k}": "https://flair.benawad.com/${v}"`)
+          .join(",\n        ")}
       }
       `;
     }
