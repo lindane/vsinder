@@ -43,6 +43,10 @@ export const setTokens = (_accessToken: string, _refreshToken: string) => {
   refreshToken = _refreshToken;
   AsyncStorage.setItem(accessTokenKey, _accessToken);
   AsyncStorage.setItem(refreshTokenKey, _refreshToken);
+  if (socket) {
+    socket.close();
+    socket = null;
+  }
 };
 
 export const defaultMutationFn = async ([path, body, method = "POST"]: [
