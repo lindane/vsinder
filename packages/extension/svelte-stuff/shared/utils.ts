@@ -46,7 +46,7 @@ export function dtToMsgStr(dt: Date) {
   if (isSameDay(dt, now)) {
     return format(dt, "h:mm a");
   }
-  if (differenceInDays(dt, now) < 7) {
+  if (differenceInDays(now, dt) < 7) {
     return format(dt, "E h:mm a");
   }
   return format(dt, "MMM d, yyyy, h:mm a");
