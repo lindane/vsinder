@@ -41,6 +41,10 @@ export const getSocket = () => {
 export const setTokens = (_accessToken: string, _refreshToken: string) => {
   accessToken = _accessToken;
   refreshToken = _refreshToken;
+  if (socket) {
+    socket.close();
+    socket = null;
+  }
   AsyncStorage.setItem(accessTokenKey, _accessToken);
   AsyncStorage.setItem(refreshTokenKey, _refreshToken);
 };
