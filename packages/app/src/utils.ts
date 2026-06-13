@@ -34,9 +34,11 @@ export function getAge(birthDate: Date) {
 export const genId = () => "_" + Math.random().toString(36).substr(2, 9);
 
 export function shadeColor(color: string, amount: number) {
-  if ("#fff" === color) {
-    color = "#ffffff";
-  }
+  // Expand 3-digit hex (e.g. #abc) to 6-digit (#aabbcc)
+  color = color.replace(
+    /^#([0-9a-fA-F])([0-9a-fA-F])([0-9a-fA-F])$/,
+    (_match, r, g, b) => `#${r}${r}${g}${g}${b}${b}`
+  );
   return (
     "#" +
     color
